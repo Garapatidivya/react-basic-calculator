@@ -1,23 +1,72 @@
-import logo from './logo.svg';
+import { useState } from "react";
 import './App.css';
-
 function App() {
+
+  const [value, setValue] = useState("");
+
+  const buttons = [
+    "7", "8", "9", "/",
+    "4", "5", "6", "*",
+    "1", "2", "3", "-",
+    "0", "C", "←", "+",
+                    "="
+  ];
+
+ const handleClick = (btn) => {
+
+  if(btn === "C"){
+    setValue("");
+  }
+
+  else if(btn === "←"){
+    setValue(value.slice(0,-1));
+  }
+
+  else if(btn === "="){
+
+    try{
+      // eslint-disable-next-line
+      setValue(eval(value).toString());
+    }
+
+    catch{
+      setValue("Error");
+    }
+
+  }
+
+  else{
+    setValue(value + btn);
+  }
+
+};
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <div className="calculator">
+
+        <div className="display">
+          {value||0}
+        </div>
+
+        <div className="buttons">
+
+          {buttons.map((btn,index) => (
+  <button
+    key={index}
+    className={
+      ["+", "-", "*", "/", "="].includes(btn)
+        ? "operator"
+        : ""
+    }
+    onClick={() => handleClick(btn)}
+  >
+    {btn}
+  </button>
+))}
+
+        </div>
+
+      </div>
     </div>
   );
 }
